@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Counter</title>
+</head>
+<body>
+  
+  <form onsubmit="countWords(); return false;">
+    <label for="description">Enter something:</label><br><br>
+    <div><textarea name="description" id="descripton" placeholder="Enter someting"></textarea></div>
+    <button type="submit" id="count">Count Words</button>
+  </form>
+  <div>
+    <p id="result"></p>
+  </div>
+  <script>
+    function countWords()
+    {
+     const enteredText = document.getElementById('descripton').value;
+     console.log(enteredText);
+      const count = enteredText.trim();
+      console.log(count);
+      const convertArray = count.split(/\s+/);
+      console.log(convertArray);
+      const arrayLength = convertArray.length;
+      document.getElementById('result').textContent = `The number of words in Entered text are ${arrayLength}`;
+    }
+  </script>
+</body>
+</html>
